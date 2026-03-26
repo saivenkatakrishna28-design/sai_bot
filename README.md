@@ -37,4 +37,4 @@ It prioritizes moves that maximize advantage while minimizing opponent counterpl
 
 ## Author
 
-Sai
+Sai Venkata Krishna
