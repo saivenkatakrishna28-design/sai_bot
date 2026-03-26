@@ -1,35 +1,43 @@
 # sai_bot
 
-This project contains a Python-based AI bot developed for a grid-based strategy game competition.
+A Python-based AI bot developed for a grid-based chain reaction strategy game competition.
 
 ## Overview
 
-The bot selects moves using heuristic evaluation and search techniques under strict time constraints.
+`sai_bot` selects legal moves using heuristic evaluation, move ordering, safe move filtering, and depth-limited minimax with alpha-beta pruning. It is designed to perform well under strict time constraints.
 
 ## Features
 
 - Valid move generation
 - Heuristic board evaluation
-- Move ordering
+- Positional scoring
+- Risk-aware move selection
 - Safe move filtering
+- Move ordering
+- Minimax with alpha-beta pruning
+- Adaptive search depth
 - Time-aware decision making
+- Memoization for repeated states
 
 ## Files
 
-- `sai_bot.py` — main bot logic
-- `sai_bot_strategy.txt` — explanation of approach
+- `sai_bot.py` — main bot implementation
+- `sai_bot_strategy.txt` — strategy explanation
+- `README.md` — project overview
 
-## Approach
+## Strategy Summary
 
 The bot evaluates board states based on:
 
-- Cell ownership
-- Orb count
-- Positional advantage
-- Chain reaction potential
-- Risk vs safe moves
+- cell control
+- orb count
+- positional strength
+- near-critical cells
+- chain reaction potential
+- stability and danger
+- opponent counterplay
 
-It prioritizes moves that maximize advantage while minimizing opponent counterplay.
+It prioritizes moves that maximize board advantage while minimizing immediate tactical risk.
 
 ## Tech Stack
 

@@ -1,66 +1,67 @@
 sai_bot Strategy Explanation
 
 Overview:
-This bot is designed to play a grid-based strategy game where players place orbs in cells to trigger chain reactions. The goal is to capture opponent cells and maintain control over the board.
+This bot is designed for a grid-based chain reaction strategy game. The objective is to make strong legal moves under strict time limits while maximizing board control and minimizing opponent counterplay.
 
-Core Strategy:
+Main Ideas:
 
-1. Move Selection:
-The bot generates all valid moves where the cell is either empty or already owned by the player. Invalid moves (opponent-owned cells) are ignored.
+1. Valid Move Generation
+The bot first generates all legal moves. A move is legal if the target cell is either empty or already owned by the bot.
 
-2. Heuristic Evaluation:
-The board is evaluated using multiple factors:
+2. Heuristic Board Evaluation
+The bot evaluates a board state using several important factors:
 
 - Cell Advantage:
-  The difference between the number of cells owned by the player and the opponent.
+  The difference between the number of cells controlled by the bot and the opponent.
 
 - Orb Advantage:
-  The total number of orbs controlled by the player compared to the opponent.
+  The difference between the number of total orbs controlled by the bot and the opponent.
 
 - Positional Strength:
-  Cells are weighted based on their position:
-  - Corners are strongest (fewer neighbors, more stable)
-  - Edges are moderate
-  - Inner cells are weaker
+  Cells are weighted by position:
+  - Corners are strongest because they have fewer neighbors and are more stable
+  - Edges are moderately strong
+  - Inner cells are less stable
 
 - Near-Critical Cells:
-  Cells that are one orb away from exploding are important. These can trigger chain reactions.
+  Cells that are one orb away from exploding are important because they can trigger chain reactions.
 
-3. Risk Management:
+- Stability:
+  Stable positions with fewer enemy-adjacent neighbors are rewarded.
 
-- Dangerous Positions:
-  Cells that are near explosion and adjacent to opponent cells are considered risky because they can be captured easily.
+3. Risk Management
+The bot penalizes dangerous cells that are close to exploding and are adjacent to opponent-controlled cells. This reduces the chance of giving the opponent easy captures.
 
-- Safe Moves:
-  Moves that do not allow the opponent to immediately win in the next turn are prioritized.
+4. Chain Reaction Awareness
+The bot rewards moves that increase the chance of useful explosions and multi-cell captures. It also values moves that pressure opponent near-critical cells.
 
-4. Chain Reaction Awareness:
-The bot considers potential chain reactions. Moves that can trigger multiple explosions or capture multiple cells are given higher priority.
+5. Move Ordering
+Before deep search, the bot sorts moves by priority. Moves that are more promising are checked first. Priority is based on:
+- Strong positional cells
+- Near-critical opportunities
+- Chain potential
+- Pressure on opponent weak cells
+- Lower danger
 
-5. Move Ordering:
-Moves are sorted based on their importance before evaluation. High-priority moves include:
-- Moves that cause immediate explosions
-- Moves near critical cells
-- Moves affecting opponent’s weak positions
+This improves both speed and quality of decision making.
 
-This improves efficiency by evaluating better moves first.
+6. Safe Move Filtering
+The bot checks whether a move allows the opponent to win immediately on the next turn. Safer moves are preferred over risky ones.
 
-6. Search Strategy:
-A depth-limited search approach is used to simulate future moves. The bot alternates between maximizing its score and minimizing the opponent’s advantage.
+7. Search Strategy
+The bot uses depth-limited minimax with alpha-beta pruning to simulate future moves. This allows the bot to choose moves that improve its own score while reducing the opponent’s best response.
 
-7. Time Constraint Handling:
-The bot operates under strict time limits. If time runs out, it returns the best move found so far to ensure a valid move is always made.
+8. Memoization
+Previously evaluated board states are cached during search. This reduces repeated calculations and improves efficiency.
 
-8. Game Phase Adaptation:
+9. Adaptive Depth
+Search depth depends on game phase:
+- Early game: deeper search because the branching factor is manageable
+- Mid game: moderate search
+- Late game: shallower search for faster completion under time limits
 
-- Early Game:
-  Focus on spreading across the board and capturing stable positions.
-
-- Mid Game:
-  Focus on building chain reactions and controlling key areas.
-
-- Late Game:
-  Focus on aggressive play and eliminating opponent cells.
+10. Time Control
+The bot is time-aware and stops deep evaluation if the move is taking too long. This ensures it always returns a legal move within the competition time limit.
 
 Conclusion:
-The bot combines heuristic evaluation, risk analysis, and efficient move ordering to make strong decisions under time constraints. It balances aggressive expansion with defensive stability to maximize its chances of winning.
+The bot combines heuristic evaluation, safe-move selection, move ordering, and alpha-beta search to make strong time-efficient decisions. It balances expansion, stability, tactical pressure, and defensive caution.
