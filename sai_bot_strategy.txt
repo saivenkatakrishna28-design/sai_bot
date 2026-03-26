@@ -1,0 +1,66 @@
+sai_bot Strategy Explanation
+
+Overview:
+This bot is designed to play a grid-based strategy game where players place orbs in cells to trigger chain reactions. The goal is to capture opponent cells and maintain control over the board.
+
+Core Strategy:
+
+1. Move Selection:
+The bot generates all valid moves where the cell is either empty or already owned by the player. Invalid moves (opponent-owned cells) are ignored.
+
+2. Heuristic Evaluation:
+The board is evaluated using multiple factors:
+
+- Cell Advantage:
+  The difference between the number of cells owned by the player and the opponent.
+
+- Orb Advantage:
+  The total number of orbs controlled by the player compared to the opponent.
+
+- Positional Strength:
+  Cells are weighted based on their position:
+  - Corners are strongest (fewer neighbors, more stable)
+  - Edges are moderate
+  - Inner cells are weaker
+
+- Near-Critical Cells:
+  Cells that are one orb away from exploding are important. These can trigger chain reactions.
+
+3. Risk Management:
+
+- Dangerous Positions:
+  Cells that are near explosion and adjacent to opponent cells are considered risky because they can be captured easily.
+
+- Safe Moves:
+  Moves that do not allow the opponent to immediately win in the next turn are prioritized.
+
+4. Chain Reaction Awareness:
+The bot considers potential chain reactions. Moves that can trigger multiple explosions or capture multiple cells are given higher priority.
+
+5. Move Ordering:
+Moves are sorted based on their importance before evaluation. High-priority moves include:
+- Moves that cause immediate explosions
+- Moves near critical cells
+- Moves affecting opponent’s weak positions
+
+This improves efficiency by evaluating better moves first.
+
+6. Search Strategy:
+A depth-limited search approach is used to simulate future moves. The bot alternates between maximizing its score and minimizing the opponent’s advantage.
+
+7. Time Constraint Handling:
+The bot operates under strict time limits. If time runs out, it returns the best move found so far to ensure a valid move is always made.
+
+8. Game Phase Adaptation:
+
+- Early Game:
+  Focus on spreading across the board and capturing stable positions.
+
+- Mid Game:
+  Focus on building chain reactions and controlling key areas.
+
+- Late Game:
+  Focus on aggressive play and eliminating opponent cells.
+
+Conclusion:
+The bot combines heuristic evaluation, risk analysis, and efficient move ordering to make strong decisions under time constraints. It balances aggressive expansion with defensive stability to maximize its chances of winning.
